@@ -1,0 +1,104 @@
+html, body, #root { margin: 0; height: 100%; background: #050205; overflow: hidden; }
+canvas { display: block; touch-action: none; }
+
+.love-finale {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0 22px 7vh;
+  pointer-events: none;
+  color: #fff7fa;
+  font-family: Georgia, 'Times New Roman', serif;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 1.8s ease, transform 1.8s ease;
+}
+
+.love-finale.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.love-finale__inner {
+  width: min(680px, calc(100vw - 44px));
+  text-shadow: 0 2px 18px rgba(34, 4, 16, 0.95);
+  pointer-events: auto;
+}
+
+.love-finale__line {
+  min-height: 54px;
+  margin: 0 0 12px;
+  font-size: clamp(22px, 4vw, 42px);
+  font-style: italic;
+  line-height: 1.15;
+  transition: opacity 0.8s ease;
+}
+
+.love-finale__button {
+  border: 1px solid rgba(255, 225, 236, 0.72);
+  border-radius: 999px;
+  background: rgba(58, 12, 31, 0.72);
+  backdrop-filter: blur(10px);
+  color: #fff7fa;
+  cursor: pointer;
+  font: 600 13px/1 Georgia, 'Times New Roman', serif;
+  letter-spacing: 0.12em;
+  padding: 14px 20px;
+  text-transform: uppercase;
+  box-shadow: 0 8px 30px rgba(22, 3, 10, 0.38);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 1.2s ease, transform 1.2s ease, background 0.2s ease;
+}
+
+.love-finale__button.ready {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.love-finale__button:hover {
+  background: rgba(125, 25, 66, 0.88);
+}
+
+.love-finale__letter {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  width: min(560px, calc(100vw - 40px));
+  max-height: calc(100vh - 60px);
+  overflow-y: auto;
+  transform: translate(-50%, -46%) scale(0.96);
+  border: 1px solid rgba(255, 220, 232, 0.42);
+  border-radius: 22px;
+  background: linear-gradient(145deg, rgba(75, 18, 43, 0.94), rgba(28, 8, 18, 0.96));
+  box-shadow: 0 24px 80px rgba(8, 1, 5, 0.72);
+  padding: clamp(28px, 6vw, 52px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.8s ease, transform 0.8s ease, visibility 0.8s;
+  pointer-events: auto;
+}
+
+.love-finale__letter.open {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.love-finale__letter h2 {
+  margin: 0 0 18px;
+  color: #ffe5ee;
+  font-size: clamp(24px, 5vw, 38px);
+  font-weight: 400;
+}
+
+.love-finale__letter p {
+  margin: 0;
+  color: #f9dfe8;
+  font-size: clamp(17px, 3vw, 21px);
+  line-height: 1.65;
+}
